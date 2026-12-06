@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+  <color name="leaf">#1B5E30</color>
+  <color name="cream">#FBF6EC</color>
+  <style name="Oota" parent="android:Theme.Material.Light.NoActionBar">
+    <item name="android:colorPrimary">@color/leaf</item>
+    <item name="android:colorPrimaryDark">@color/leaf</item>
+    <item name="android:colorAccent">@color/leaf</item>
+    <item name="android:statusBarColor">@color/leaf</item>
+    <item name="android:windowBackground">@color/cream</item>
+  </style>
+</resources>

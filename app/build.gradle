@@ -1,0 +1,27 @@
+plugins { id "com.android.application" }
+android {
+  namespace "app.oota"
+  compileSdk 35
+  defaultConfig {
+    applicationId "app.oota"
+    minSdk 24
+    targetSdk 35
+    versionCode 1
+    versionName "0.1"
+  }
+  // Release builds are signed with the Oota key (OOTA_KEYSTORE file + OOTA_KEYSTORE_PASS).
+  // Keep that key safe: phones only accept updates signed with the same key.
+  def ks = System.getenv("OOTA_KEYSTORE") ?: "oota-release.jks"
+  signingConfigs {
+    release {
+      storeFile file(ks)
+      storePassword System.getenv("OOTA_KEYSTORE_PASS") ?: ""
+      keyAlias "oota"
+      keyPassword System.getenv("OOTA_KEYSTORE_PASS") ?: ""
+    }
+  }
+  buildTypes {
+    release { minifyEnabled false; signingConfig signingConfigs.release }
+  }
+  compileOptions { sourceCompatibility JavaVersion.VERSION_17; targetCompatibility JavaVersion.VERSION_17 }
+}

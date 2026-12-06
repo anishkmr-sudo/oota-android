@@ -62,7 +62,8 @@ public class MainActivity extends Activity {
             public boolean onShowFileChooser(WebView v, ValueCallback<Uri[]> cb, FileChooserParams p) {
                 if (pending != null) pending.onReceiveValue(null);
                 pending = cb;
-                openPicker();
+                if (p.isCaptureEnabled()) openCamera();
+                else openPicker();
                 return true;
             }
         });
@@ -100,6 +101,36 @@ public class MainActivity extends Activity {
         }
     }
 
+    /** Opens the camera straight away (the "Snap meal" buttons). */
+    private void openCamera() {
+        Intent cam = cameraIntent();
+        if (cam == null) { openPicker(); return; }
+        try {
+            startActivityForResult(cam, PICK);
+        } catch (Exception e) {
+            openPicker();
+        }
+    }
+
+    private Intent cameraIntent() {
+        cameraUri = null;
+        try {
+            File dir = new File(getCacheDir(), "camera");
+            dir.mkdirs();
+            File[] old = dir.listFiles();
+            if (old != null) for (File o : old) if (o.lastModified() < System.currentTimeMillis() - 86400000L) o.delete();
+            File f = new File(dir, "shot-" + System.currentTimeMillis() + ".jpg");
+            cameraUri = PhotoProvider.uriFor(f);
+            Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
+            cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
+            cam.setClipData(ClipData.newRawUri("", cameraUri));
+            cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
+            if (cam.resolveActivity(getPackageManager()) != null) return cam;
+        } catch (Exception ignored) { }
+        cameraUri = null;
+        return null;
+    }
+
     /** Lets the person take a photo with the camera or pick one from the gallery. */
     private void openPicker() {
         Intent pick = new Intent(Intent.ACTION_GET_CONTENT);
@@ -107,20 +138,8 @@ public class MainActivity extends Activity {
         pick.setType("image/*");
 
         List<Intent> extra = new ArrayList<>();
-        cameraUri = null;
-        try {
-            File dir = new File(getCacheDir(), "camera");
-            dir.mkdirs();
-            File f = new File(dir, "shot-" + System.currentTimeMillis() + ".jpg");
-            cameraUri = PhotoProvider.uriFor(f);
-            Intent cam = new Intent(MediaStore.ACTION_IMAGE_CAPTURE);
-            cam.putExtra(MediaStore.EXTRA_OUTPUT, cameraUri);
-            cam.setClipData(ClipData.newRawUri("", cameraUri));
-            cam.addFlags(Intent.FLAG_GRANT_WRITE_URI_PERMISSION | Intent.FLAG_GRANT_READ_URI_PERMISSION);
-            if (cam.resolveActivity(getPackageManager()) != null) extra.add(cam);
-        } catch (Exception e) {
-            cameraUri = null;
-        }
+        Intent cam = cameraIntent();
+        if (cam != null) extra.add(cam);
 
         Intent chooser = Intent.createChooser(pick, "Add a photo");
         chooser.putExtra(Intent.EXTRA_INITIAL_INTENTS, extra.toArray(new Intent[0]));

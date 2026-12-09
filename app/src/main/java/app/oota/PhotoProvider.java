@@ -15,14 +15,20 @@ import java.io.FileNotFoundException;
 public class PhotoProvider extends ContentProvider {
     static final String AUTHORITY = "app.oota.files";
 
-    static Uri uriFor(File f) {
-        return new Uri.Builder().scheme("content").authority(AUTHORITY).appendPath("camera").appendPath(f.getName()).build();
+    static Uri uriFor(File f) { return uriFor("camera", f); }
+
+    static Uri uriFor(String folder, File f) {
+        return new Uri.Builder().scheme("content").authority(AUTHORITY).appendPath(folder).appendPath(f.getName()).build();
     }
 
+    /** Only files named shot-* in cache/camera (new camera photos) or cache/share (photos being shared). */
     private File fileFor(Uri uri) throws FileNotFoundException {
-        String name = uri.getLastPathSegment();
-        if (name == null || name.contains("/") || name.contains("..") || !name.startsWith("shot-")) throw new FileNotFoundException();
-        return new File(new File(getContext().getCacheDir(), "camera"), name);
+        java.util.List<String> seg = uri.getPathSegments();
+        if (seg.size() != 2) throw new FileNotFoundException();
+        String folder = seg.get(0), name = seg.get(1);
+        if (!("camera".equals(folder) || "share".equals(folder))) throw new FileNotFoundException();
+        if (name.contains("/") || name.contains("..") || !name.startsWith("shot-")) throw new FileNotFoundException();
+        return new File(new File(getContext().getCacheDir(), folder), name);
     }
 
     @Override public boolean onCreate() { return true; }
@@ -30,6 +36,7 @@ public class PhotoProvider extends ContentProvider {
     @Override
     public ParcelFileDescriptor openFile(Uri uri, String mode) throws FileNotFoundException {
         File f = fileFor(uri);
+        if (mode.contains("w") && !"camera".equals(uri.getPathSegments().get(0))) throw new FileNotFoundException();
         int m = mode.contains("w")
                 ? ParcelFileDescriptor.MODE_READ_WRITE | ParcelFileDescriptor.MODE_CREATE | ParcelFileDescriptor.MODE_TRUNCATE
                 : ParcelFileDescriptor.MODE_READ_ONLY;

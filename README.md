@@ -1,7 +1,15 @@
 # Oota for Android
 
-This is the Oota prototype packaged as an Android app. The screens are the same web page
-(`web/index.html`, copied from `oota-prototype/index.html`), shown full screen inside a small native app.
+Oota as an Android app. The screens are a web page (`web/index.html`, started from the
+`oota-prototype` page and now edited here directly), shown full screen inside a small native app.
+
+## Trainer flow (no accounts yet)
+1. Trainee logs meals by text or photo, then taps **Send to trainer** (My day). WhatsApp opens with the day's meals,
+   macros and a code line starting `OOTA1.`.
+2. Trainer copies that message, opens the **Trainer** tab and taps **Paste trainee update**. Oota shows the meals and
+   macros and fills in a suggested workout for the next day (extra cardio capped at 45 min). The trainer edits it and
+   taps **Send on WhatsApp**.
+3. Trainee copies the trainer's message and taps **Paste plan from trainer**. That becomes the next day's workout.
 
 ## What changed from the web prototype
 - **Data stays on the phone.** Meals, photos, profile and progress check-ins are saved as files in the app's
@@ -10,7 +18,7 @@ This is the Oota prototype packaged as an Android app. The screens are the same 
   With a Claude API key added under **Settings**, it reads meal photos and free text. Each estimate is billed to that
   Anthropic account. The key is stored on the phone only. Model: Claude Opus 5.5 at low effort (change `MODEL` in `web/ai.js`).
 - **Camera or gallery** for meal and progress photos.
-- **Trainer tab** shows the prototype's demo members (real trainer data needs a backend).
+- **Trainer tab** lists trainees whose updates were pasted in (sample trainees until then).
 - Fonts are bundled, so it works offline (except AI estimates).
 
 ## Build it
@@ -21,8 +29,6 @@ release build; without them it makes a debug build.
 
 On your own computer (Node 18+, JDK 17+, Android SDK): `./build.sh`
 
-To pick up later changes to the web prototype: `./build.sh ../oota-prototype/index.html`.
-`web/patch.mjs` lists every edit made to the prototype and stops the build if one no longer fits.
 
 ## Install on a phone
 1. Open the APK file on the phone (download it from the GitHub Release, or send it to yourself).

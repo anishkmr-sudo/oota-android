@@ -1,0 +1,26 @@
+/* Built-in food list: name, words to match, serving label, grams per serving (0 = counted), kcal, P, C, F per serving. Typical values, about right. */
+window.FOOD_DB=[
+ ["Idli",["idli","idly"],"piece",0,58,2,12,.4],["Plain dosa",["plain dosa","dosa"],"dosa",0,135,3,19,5],["Masala dosa",["masala dosa"],"dosa",0,390,8,52,16],
+ ["Chapati",["chapati","roti","phulka"],"piece",0,120,3.5,20,3],["Paratha",["paratha","parotta"],"piece",0,260,5,32,12],["Puri",["puri","poori"],"piece",0,100,1.5,11,6],
+ ["Rice",["rice","chawal","anna"],"cup",160,205,4.3,45,.4],["Jeera rice",["jeera rice"],"cup",160,250,4.5,45,6],["Chicken biryani",["biryani"],"plate",350,520,24,62,18],
+ ["Dal",["dal","daal","dhal"],"bowl",180,180,9,24,5],["Sambar",["sambar","sambhar"],"bowl",200,130,5,18,4],["Rasam",["rasam"],"bowl",200,60,2,9,2],
+ ["Rajma",["rajma"],"bowl",200,220,10,32,5],["Chole",["chole","chana masala","chickpea curry"],"bowl",200,260,10,35,9],
+ ["Paneer",["paneer"],"100 g",100,265,18,4,20],["Paneer butter masala",["paneer butter masala","paneer masala","palak paneer"],"bowl",200,400,14,14,32],
+ ["Chicken curry",["chicken curry","butter chicken","chicken masala"],"bowl",200,300,25,8,18],["Egg curry",["egg curry"],"bowl",200,240,13,8,17],
+ ["Fish curry",["fish curry"],"bowl",200,250,22,6,15],["Poha",["poha","avalakki"],"plate",200,250,5,45,6],["Upma",["upma"],"plate",200,250,6,38,8],
+ ["Ragi mudde",["ragi mudde","ragi ball"],"ball",0,250,6,54,1],["Medu vada",["vada"],"piece",0,140,4,15,7],["Samosa",["samosa"],"piece",0,260,4,30,14],
+ ["Curd",["curd","dahi","mosaru"],"cup",200,120,7,9,6],["Filter coffee",["filter coffee","coffee","chai","tea"],"cup",0,90,3,10,4],
+ ["Egg",["egg","eggs","boiled egg"],"egg",0,72,6.3,.4,4.8],["Omelette",["omelette","omelet"],"2-egg",0,190,13,1,15],
+ ["Chicken breast",["chicken breast","grilled chicken","chicken"],"100 g",100,165,31,0,3.6],["Salmon",["salmon"],"100 g",100,208,20,0,13],
+ ["Steak",["steak","beef"],"100 g",100,250,26,0,15],["Tuna",["tuna"],"100 g",100,116,26,0,1],
+ ["Pasta",["pasta","spaghetti","penne"],"cup",140,220,8,43,1.3],["Spaghetti bolognese",["bolognese"],"plate",350,550,28,65,18],
+ ["Bread",["bread","toast","slice"],"slice",0,75,2.5,14,1],["Sandwich",["sandwich"],"sandwich",0,350,18,35,14],["Burger",["burger"],"burger",0,550,28,45,28],
+ ["Pizza",["pizza"],"slice",0,285,12,36,10],["Caesar salad",["caesar"],"bowl",0,350,10,15,28],["Salad",["salad"],"bowl",0,60,2,10,1],
+ ["Fries",["fries","chips"],"portion",120,375,4,49,18],["Potato",["potato","potatoes"],"100 g",100,87,1.9,20,.1],["Sweet potato",["sweet potato"],"100 g",100,90,2,21,.1],
+ ["Oats",["oats","oatmeal","porridge"],"40 g",40,155,6.8,26,2.8],["Granola",["granola","muesli"],"40 g",40,190,4,26,8],
+ ["Greek yogurt",["greek yogurt","yogurt","yoghurt"],"cup",200,195,18,7,10],["Milk",["milk"],"glass",250,155,8,12,8],
+ ["Whey",["whey","protein shake","protein powder"],"scoop",0,120,24,3,2],["Protein bar",["protein bar"],"bar",0,200,20,22,7],
+ ["Banana",["banana"],"banana",0,105,1.3,27,.4],["Apple",["apple"],"apple",0,95,.5,25,.3],["Avocado",["avocado"],"avocado",0,240,3,13,22],
+ ["Peanut butter",["peanut butter"],"tbsp",16,95,4,3,8],["Almonds",["almonds","badam","nuts"],"handful",28,165,6,6,14],
+ ["Butter",["butter"],"tbsp",14,100,.1,0,11],["Ghee",["ghee"],"tsp",5,45,0,0,5],["Cheese",["cheese"],"slice",0,70,4,.5,6]];
+window.FOOD_UNITS={g:"g",gm:"g",gms:"g",gram:"g",grams:"g",kg:"kg",ml:"ml",l:"l"};

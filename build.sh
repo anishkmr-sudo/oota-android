@@ -9,7 +9,7 @@ cd "$(dirname "$0")"
 WWW=app/src/main/assets/www
 rm -rf "$WWW"; mkdir -p "$WWW/fonts"
 (cd web && npm ci --silent)
-cp web/index.html "$WWW/index.html"
+cp web/index.html web/app.js web/food.js "$WWW/"
 web/node_modules/.bin/esbuild web/ai.js --bundle --minify --format=iife --target=chrome80 --outfile="$WWW/ai.js"
 cp web/fonts.css "$WWW/"
 for f in baloo-2/files/baloo-2-latin-600-normal baloo-2/files/baloo-2-latin-800-normal inter/files/inter-latin-400-normal inter/files/inter-latin-500-normal inter/files/inter-latin-600-normal; do
